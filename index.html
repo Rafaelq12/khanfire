@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khanfire: Son Ocak</title>
+<meta name="description" content="Piksel aksiyon oyunu. Beş diyar, beş boss, üç son. Yakında App Store ve Google Play'de.">
+<meta name="theme-color" content="#1a141d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Khanfire: Son Ocak">
+<meta property="og:description" content="Herkes küle döndü. Lanet bir tek sana dokunmadı. Yakında App Store ve Google Play'de.">
+<meta property="og:image" content="https://rafaelq12.github.io/khanfire/a/paylas.jpg">
+<meta property="og:url" content="https://rafaelq12.github.io/khanfire/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="a/simge.png">
+<link rel="apple-touch-icon" href="a/simge.png">
+<link rel="preload" href="a/son_ocak.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Ocak;src:url(a/son_ocak.ttf);font-display:swap}
+:root{color-scheme:dark;--gece:#1a141d;--mor:#33213a;--kor:#f08426;--altin:#ffd277;--krem:#f8e7c6;--kan:#8c2320;--su:#14555e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--gece);color:var(--krem);font:20px/1.6 Ocak,ui-monospace,monospace;-webkit-font-smoothing:none;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+h2{font-size:40px;line-height:1.2;font-weight:400;color:var(--altin);text-shadow:0 4px 0 #26100c;text-wrap:balance}
+h3{font-size:30px;line-height:1.2;font-weight:400;color:var(--altin)}
+p{max-width:34em;text-wrap:pretty}
+img{max-width:100%;height:auto;display:block}
+.px,.s{image-rendering:pixelated}
+.band{padding:88px max(20px,calc(50vw - 600px))}
+a{color:inherit}
+:focus-visible{outline:4px solid #fff;outline-offset:6px}
+
+/* Piksel çerçeve: köşeleri çentikli */
+.kutu{background:#241a28;box-shadow:0 -4px #c98a3c,0 4px #7c4a22,-4px 0 #a8692e,4px 0 #a8692e,0 -8px #26100c,0 8px #26100c,-8px 0 #26100c,8px 0 #26100c,-4px -4px #26100c,4px -4px #26100c,-4px 4px #26100c,4px 4px #26100c;margin:8px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 22px;margin:8px;font:20px/1.2 Ocak,monospace;color:#2a0f08;text-decoration:none;text-align:center;border:0;cursor:pointer;background:var(--kor);
+ box-shadow:inset 0 4px #ffc56b,inset 0 -6px #b8501a,0 -4px #26100c,0 4px #26100c,-4px 0 #26100c,4px 0 #26100c}
+.dugme:hover{background:#ff9d3f}
+.dugme:active,.dugme[aria-pressed=true]{transform:translateY(4px);box-shadow:inset 0 4px #b8501a,0 -4px #26100c,0 4px #26100c,-4px 0 #26100c,4px 0 #26100c}
+.koyu{color:var(--krem);background:#4a2f4f;box-shadow:inset 0 4px #7a5580,inset 0 -6px #2f1c34,0 -4px #26100c,0 4px #26100c,-4px 0 #26100c,4px 0 #26100c}
+.koyu:hover{background:#5d3d63}
+
+/* Sprite: --w --h bir kare, --n kare sayısı, --z büyütme */
+.s{width:calc(var(--w)*var(--z)*1px);height:calc(var(--h)*var(--z)*1px);background:var(--src) 0 0/calc(var(--w)*var(--k,var(--n))*var(--z)*1px) auto no-repeat;animation:yuru var(--t,.8s) steps(var(--n)) infinite}
+@keyframes yuru{to{background-position-x:calc(var(--w)*var(--n)*var(--z)*-1px)}}
+
+/* Açılış */
+nav{position:absolute;z-index:3;top:0;right:0;display:flex;flex-wrap:wrap;justify-content:flex-end;padding:14px max(12px,calc(50vw - 610px))}
+nav a{padding:10px 12px;text-decoration:none;text-shadow:0 3px 0 #000}
+nav a:hover{color:var(--altin)}
+#ac{--H:max(740px,100svh);--W:max(100vw,calc(var(--H)*1.777));position:relative;height:var(--H);overflow:hidden}
+#sahne{position:absolute;bottom:0;width:var(--W);aspect-ratio:1672/941;left:max(calc(100vw - var(--W)),min(0px,calc(50vw - var(--W)*.338)))}
+#sahne>img{width:100%;height:100%;object-fit:cover}
+#sahne .s{position:absolute;left:33.8%;bottom:14%;width:calc(var(--W)*.115);height:calc(var(--W)*.115*.9714);transform:translateX(-50%);background-size:200% 100%;animation:nefes 1.4s steps(1) infinite}
+@keyframes nefes{50%{background-position-x:100%}}
+#koz{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#ac header{position:absolute;z-index:2;left:0;right:0;top:9%;display:grid;justify-items:center;text-align:center;padding:0 16px}
+#ac h1{display:grid;justify-items:center}
+#ac h1 img:first-child{width:min(820px,92vw,100svh)}
+#ac h1 img:last-child{width:min(410px,46vw,50svh)}
+#ac header p{margin:14px 0 18px;font-size:20px;text-shadow:0 3px 0 #000,0 0 14px #000}
+#ac header p:last-child{margin:12px 0 0;color:var(--altin)}
+@media(min-width:900px){#sahne .s{left:28.5%}#ac header p:first-of-type{font-size:30px;line-height:1.4}}
+
+/* Hikâye: resmin altı zaten karanlık, konuşma kutusu oraya oturur */
+.resim>img{display:block}
+#hikaye{background:#0a0810;padding-bottom:88px}
+.resim>img{width:100%;max-height:78vh;object-fit:cover;object-position:50% 20%;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+.soz{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:22px;max-width:920px;width:calc(100% - 40px);margin:-110px auto 0;position:relative}
+.soz img{width:96px}
+.soz p+p{margin-top:12px}
+.soz b{font-weight:400;color:var(--altin)}
+
+/* Diyarlar */
+#diyarlar{background:var(--mor)}
+.bas{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:28px}
+#kaydir{display:flex;gap:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 24px;scrollbar-color:var(--kor) #241a28}
+#kaydir article{flex:0 0 min(1080px,100%);scroll-snap-align:center;display:grid;grid-template-columns:1.65fr 1fr}
+#kaydir figure{overflow:hidden}
+#kaydir figure img{width:100%;height:100%;min-height:440px;object-fit:cover}
+#kaydir .yazi{padding:26px;display:grid;gap:14px;align-content:space-between}
+.boss{display:grid;justify-items:center;gap:6px;text-align:center}
+.boss .s{transform:scaleX(-1)}
+.boss span{color:var(--altin)}
+.yer{display:flex;flex-wrap:wrap;gap:4px}
+.yer .dugme{min-height:44px;padding:6px 14px}
+
+/* Karar */
+#karar{background:var(--su);transition:background .5s steps(5);text-align:center;display:grid;justify-items:center;gap:22px}
+#karar.kirik{background:var(--kan)}
+#turbe{position:relative;height:232px;display:grid;place-items:end center}
+#turbe img{height:232px;width:auto;max-width:none}
+#sonuc{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;text-align:left;padding:18px;width:min(720px,calc(100% - 16px));min-height:150px}
+#sonuc img{width:80px}
+#sonuc strong{font-weight:400;color:var(--altin);display:block}
+
+/* Dövüş */
+#dovus{background:#241a28;display:grid;grid-template-columns:1fr minmax(0,660px);gap:56px;align-items:center;justify-content:space-between}
+#dovus ul{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:26px}
+#dovus li{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center}
+#dovus li>img{width:64px;height:64px;object-fit:contain}
+.videolar{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+video{width:100%;aspect-ratio:9/16;display:block;background:#000}
+figcaption{padding:12px 14px}
+
+/* Kahramanlar */
+#kahramanlar{background:#5a2c1e}
+.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+.uc article{display:grid;justify-items:center;align-content:start;gap:12px;text-align:center;padding:26px 20px}
+.uc small{font-size:20px;color:#d9b98a}
+
+/* Son */
+#son{background:#120b10;display:grid;justify-items:center;text-align:center;gap:16px;padding-bottom:56px}
+#son>img{object-position:50% 40%;max-height:86vh}
+#son>*{margin-inline:20px}#son>img{margin:0}
+footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-block:28px}
+
+@media(max-width:900px){
+ #kaydir article,#dovus,.uc{grid-template-columns:minmax(0,1fr)}
+ #kaydir figure img{min-height:0;aspect-ratio:16/10}
+ .band{padding-block:64px}
+}
+@media(max-width:560px){
+ h2{font-size:30px}
+ nav{left:0;justify-content:center}nav a{padding:10px 8px}
+ #ac header{top:66px}#ac header p{margin:8px 0 10px;line-height:1.4}#ac header p:last-child{margin:6px 0 0}
+ .soz{grid-template-columns:1fr;margin-top:-60px;gap:12px}.soz img{width:72px}
+ .videolar{gap:24px}figcaption{padding:10px 6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<section id="ac">
+  <nav aria-label="Bölümler"><a href="#diyarlar">Diyarlar</a><a href="#dovus">Dövüş</a><a href="#kahramanlar">Kahramanlar</a></nav>
+  <div id="sahne">
+    <img src="a/zemin.webp" alt="Gün batımında bozkır: ocak, çadırlar ve uzakta yanan bir oba" fetchpriority="high">
+    <div class="s" style="--src:url(a/koz_muhafizi.png);--w:140;--h:136;--n:2;--z:1"></div>
+  </div>
+  <canvas id="koz" aria-hidden="true"></canvas>
+  <header>
+    <h1><img class="px" src="a/logo.png" alt="Khanfire"><img class="px" src="a/logo2.png" alt="Son Ocak"></h1>
+    <p>Herkes küle döndü. Lanet bir tek sana dokunmadı.</p>
+    <div><a class="dugme" href="#videolar">Videoları izle</a><a class="dugme koyu" href="https://www.instagram.com/khanfiregame/">Instagram'da takip et</a></div>
+    <p>Yakında App Store ve Google Play'de</p>
+  </header>
+</section>
+
+<section id="hikaye" class="resim">
+  <img src="a/ani.webp" width="1280" height="720" alt="Bir çadırda, ocağın başında diz çökmüş bir savaşçı ve yanında bir çocuk" loading="lazy">
+  <div class="kutu soz">
+    <img class="px" src="a/portrait.png" alt="">
+    <div>
+      <p>Kül Hanı'nın laneti bir gecede bütün obalara indi. İnsanlar küle döndü. Yürüyorlar, ama kendileri değiller.</p>
+      <p>Lanet bir tek bana dokunmadı. Boynumdaki işaret yüzünden.</p>
+      <p>Beş diyarın ötesinde, sarayında oturuyor. Gidip soracağım: <b>neden ben?</b></p>
+    </div>
+  </div>
+</section>
+
+<section id="diyarlar" class="band">
+  <div class="bas">
+    <h2>Beş diyar, beş boss</h2>
+    <div><button class="dugme koyu" id="geri" aria-label="Önceki diyar">&lt;</button><button class="dugme koyu" id="ileri" aria-label="Sonraki diyar">&gt;</button></div>
+  </div>
+  <div id="kaydir" tabindex="0" aria-label="Diyarlar">
+    <article class="kutu">
+      <figure><img src="a/bozkir.webp" width="1280" height="720" alt="Küllü Bozkır" loading="lazy"></figure>
+      <div class="yazi"><div><h3>Küllü Bozkır</h3><p>Çayır sessiz, obalar kül. Kafesteki köylüleri kurtar, kampları dağıt, Taş Dev'i devir.</p></div>
+      <div class="boss"><div class="s" style="--src:url(a/sonmus_muhafiz.png);--w:80;--h:64;--n:4;--z:3"></div><span>???</span></div></div>
+    </article>
+    <article class="kutu">
+      <figure><img src="a/gol.webp" width="1280" height="720" alt="Ayna Gölü" loading="lazy"></figure>
+      <div class="yazi"><div><h3>Ayna Gölü</h3><p>Dalga seni de savurur, düşmanı da. Suyla dövüşme, sırtına bin. Yansımana güvenme.</p></div>
+      <div class="boss"><div class="s" style="--src:url(a/gol_anasi.png);--w:176;--h:144;--n:4;--z:1.5"></div><span>Göl Anası</span></div></div>
+    </article>
+    <article class="kutu">
+      <figure><img src="a/dev.webp" width="1280" height="720" alt="Dev'in Sırtı" loading="lazy"></figure>
+      <div class="yazi"><div><h3>Dev'in Sırtı</h3><p>Bu bir dağ değil, uyuyan bir devin sırtı. Dev dönünce yer kayar. Tutunamayan düşer.</p></div>
+      <div class="boss"><div class="s" style="--src:url(a/tepegoz.png);--w:176;--h:144;--n:4;--z:1.5"></div><span>Tepegöz</span></div></div>
+    </article>
+    <article class="kutu">
+      <figure><img src="a/pazar.webp" width="1280" height="720" alt="Ruh Pazarı" loading="lazy"></figure>
+      <div class="yazi"><div><h3>Ruh Pazarı</h3><p>Burada her şeyin bir fiyatı var. Kaçan küpü yakala, hırsızları kovala, canlı halıya sarılma.</p></div>
+      <div class="boss"><div class="s" style="--src:url(a/ani_taciri.png);--w:192;--h:148;--n:4;--z:1.5"></div><span>Anı Taciri</span></div></div>
+    </article>
+    <article class="kutu">
+      <figure><img src="a/saray.webp" width="1280" height="720" alt="Kül Hanı'nın Sarayı" loading="lazy"></figure>
+      <div class="yazi"><div><h3>Kül Hanı'nın Sarayı</h3><p>Mancınıklar, alev çarkları, kalkanlı muhafızlar. Bu kapı kılıçla değil, koçbaşıyla açılır.</p></div>
+      <div class="boss"><div class="s" style="--src:url(a/kul_hani.png);--w:184;--h:152;--n:4;--z:1.5"></div><span>Kül Hanı</span></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="karar" class="band">
+  <h2>Taşı yerine koyar mısın, kırar mısın?</h2>
+  <p>Her türbede aynı soru seni bekler. Verdiğin kararlar boss'u ve hikâyenin üç sonundan hangisini göreceğini değiştirir.</p>
+  <div id="turbe"><img class="px" id="turbe-resim" src="a/tomb_lit.png" alt="Türbe"></div>
+  <div><button class="dugme koyu" id="koy" aria-pressed="true">Yerine koy</button><button class="dugme" id="kir" aria-pressed="false">Kır</button></div>
+  <div id="sonuc" class="kutu" aria-live="polite">
+    <img class="px" src="a/portrait_golge.png" alt="Gölge">
+    <p><strong id="s1">Bölge iyileşir, sana bir eşya verir.</strong><span id="s2">“Arkanda iyileşen topraklar bırakıyorsun. Ne yorucu.”</span></p>
+  </div>
+</section>
+
+<section id="dovus" class="band">
+  <div>
+    <h2>Kılıç kendi vurur, gerisi sende</h2>
+    <ul>
+      <li><img class="px" src="a/icon_atilma.png" alt=""><div><h3>Atıl</h3><p>Kalabalığın içinden geç, boss'a çarp, dengesini boz.</p></div></li>
+      <li><img class="px" src="a/icon_koz_patlamasi.png" alt=""><div><h3>Patlat</h3><p>Kuşatıldığında közü patlat, herkes savrulsun.</p></div></li>
+      <li><img class="px" src="a/icon_koz_kilici.png" alt=""><div><h3>Bitir</h3><p>Boss diz çöktü. Son vuruşu yap ya da içinden atılıp onu kurtar.</p></div></li>
+    </ul>
+  </div>
+  <div class="videolar" id="videolar">
+    <figure class="kutu"><video controls playsinline preload="none" poster="a/kapak1.webp" src="a/video1.mp4" aria-label="Tanıtım videosu"></video><figcaption>Lanet henüz bitmedi</figcaption></figure>
+    <figure class="kutu"><video controls playsinline preload="none" poster="a/kapak2.webp" src="a/video2.mp4" aria-label="Kahraman videosu"></video><figcaption>Hangisini seçerdin?</figcaption></figure>
+  </div>
+</section>
+
+<section id="kahramanlar" class="band">
+  <h2>Üç kahraman, üç ayrı dövüş</h2>
+  <div class="uc">
+    <article class="kutu"><div class="s" style="--src:url(a/koz_muhafizi.png);--w:140;--h:136;--n:2;--z:1.5;--t:1.4s"></div><h3>Köz Muhafızı</h3><p>Kılıcıyla sürünün içine girer. Atılırken düşmanları iter.</p><small>Yolculuk onunla başlar</small></article>
+    <article class="kutu"><div class="s" style="--src:url(a/bozkir_avcisi.png);--w:140;--h:136;--n:2;--z:1.5;--t:1.4s"></div><h3>Bozkır Avcısı</h3><p>Yayıyla uzakta kalır. Koşarken daha hızlı atar, geri sıçrayıp delici ok bırakır.</p><small>Yolculuğu bitirince açılır</small></article>
+    <article class="kutu"><div class="s" style="--src:url(a/firtina_samani.png);--w:140;--h:136;--n:2;--z:1.5;--t:1.4s"></div><h3>Fırtına Şamanı</h3><p>Yıldırımı düşmandan düşmana sıçrar. Kanat açıp iri düşmana dalar.</p><small>Yakında</small></article>
+  </div>
+</section>
+
+<section id="son" class="resim">
+  <img src="a/saray.webp" width="1280" height="720" alt="Kül Hanı alevler içindeki tahtında, karşısında kahraman" loading="lazy">
+  <h2>Kül Hanı tahtta bekliyor</h2>
+  <p>Khanfire: Son Ocak yakında App Store ve Google Play'de. Çıkış gününü ve yapım sürecini Instagram'da paylaşıyoruz.</p>
+  <a class="dugme" href="https://www.instagram.com/khanfiregame/">Instagram'da takip et</a>
+</section>
+<footer class="band"><span>Khanfire: Son Ocak</span><a href="https://www.instagram.com/khanfiregame/">Instagram: khanfiregame</a><a href="#ac">Başa dön</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Diyar kaydırma
+const k=$('kaydir'),adim=y=>k.scrollBy({left:y*(k.firstElementChild.offsetWidth+40),behavior:sakin?'auto':'smooth'});
+$('geri').onclick=()=>adim(-1);
+$('ileri').onclick=()=>adim(1);
+k.addEventListener('keydown',e=>{const y={ArrowLeft:-1,ArrowRight:1}[e.key];if(y){e.preventDefault();adim(y)}});
+
+// Karar
+const sec=kir=>{
+  $('karar').classList.toggle('kirik',kir);
+  $('koy').setAttribute('aria-pressed',!kir);$('kir').setAttribute('aria-pressed',kir);
+  $('turbe-resim').src=kir?'a/tomb.png':'a/tomb_lit.png';
+  $('s1').textContent=kir?'Gücü senin olur. Ama boss da güçlenir.':'Bölge iyileşir, sana bir eşya verir.';
+  $('s2').textContent=kir?'“Kırdığın taşları saydım. Gittikçe bana benziyorsun.”':'“Arkanda iyileşen topraklar bırakıyorsun. Ne yorucu.”';
+};
+$('koy').onclick=()=>sec(false);
+$('kir').onclick=()=>sec(true);
+
+// Aynı anda tek video
+const v=[...document.querySelectorAll('video')];
+v.forEach(a=>a.addEventListener('play',()=>v.forEach(b=>b!==a&&b.pause())));
+
+// Yükselen köz pikselleri: yavaş, yanıp sönmez
+const c=$('koz'),x=c.getContext('2d'),P=4,renk=['#ffd277','#f08426','#c4481c'];
+let w,h,gorunur=true,son=0;
+const boy=()=>{w=c.width=Math.ceil(c.clientWidth/P);h=c.height=Math.ceil(c.clientHeight/P)};
+boy();addEventListener('resize',boy);
+const t=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),v:.03+Math.random()*.05,f:Math.random()*6,r:renk[i%3]}));
+const ciz=z=>{
+  const d=Math.min(.1,(z-son)/1000);son=z;
+  x.clearRect(0,0,w,h);
+  for(const p of t){p.y-=p.v*d;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+    x.globalAlpha=Math.max(0,Math.min(1,p.y*1.6));x.fillStyle=p.r;
+    x.fillRect(Math.round(p.x*w+Math.sin(z/1400+p.f)*3),Math.round(p.y*h),1,1)}
+  if(gorunur&&!sakin)requestAnimationFrame(ciz);
+};
+requestAnimationFrame(ciz);
+const goz=new IntersectionObserver(([e])=>{const once=gorunur;gorunur=e.isIntersecting;if(gorunur&&!once&&!sakin)requestAnimationFrame(ciz)});
+goz.observe(c);
+}
+</script>
+</body>
+</html>
