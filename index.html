@@ -104,6 +104,21 @@ nav a:hover{color:var(--altin)}
 video{width:100%;aspect-ratio:9/16;display:block;background:#000}
 figcaption{padding:12px 14px}
 
+/* Teste katıl */
+#serit{position:relative;z-index:4;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;padding:10px 16px;background:var(--altin);color:#2a0f08;text-align:center}
+#serit a{padding:6px 4px}
+#test{background:#1f3a35}
+#test>p{margin-top:16px}
+#test ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+#test li{padding:24px 20px;display:grid;gap:14px;align-content:start;justify-items:start}
+#test li .dugme{margin-top:auto;align-self:end}
+#test li>span{font-size:40px;line-height:1;color:var(--kor)}
+.ipucu{padding:20px 24px;margin-top:36px}
+.sorular{margin-top:36px;display:grid;gap:14px}
+.sorular details{background:#152925;padding:4px 18px}
+.sorular summary{padding:12px 0;cursor:pointer;color:var(--altin)}
+.sorular p{padding-bottom:16px}
+
 /* Kahramanlar */
 #kahramanlar{background:#5a2c1e}
 .uc{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
@@ -117,12 +132,13 @@ figcaption{padding:12px 14px}
 footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;padding-block:28px}
 
 @media(max-width:900px){
- #kaydir article,#dovus,.uc{grid-template-columns:minmax(0,1fr)}
+ #kaydir article,#dovus,.uc,#test ol{grid-template-columns:minmax(0,1fr)}
  #kaydir figure img{min-height:0;aspect-ratio:16/10}
  .band{padding-block:64px}
 }
 @media(max-width:560px){
  h2{font-size:30px}
+ #serit{padding:6px 12px;font-size:18px}#serit a{padding:2px 4px}nav a:last-child{display:none}
  nav{left:0;justify-content:center}nav a{padding:10px 8px}
  #ac header{top:66px}#ac header p{margin:8px 0 10px;line-height:1.4}#ac header p:last-child{margin:6px 0 0}
  .soz{grid-template-columns:1fr;margin-top:-60px;gap:12px}.soz img{width:72px}
@@ -133,8 +149,10 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
 </head>
 <body>
 
+<div id="serit"><span>Android'de test aşamasında.</span><a href="#test">Nasıl katılırım?</a></div>
+
 <section id="ac">
-  <nav aria-label="Bölümler"><a href="#diyarlar">Diyarlar</a><a href="#dovus">Dövüş</a><a href="#kahramanlar">Kahramanlar</a></nav>
+  <nav aria-label="Bölümler"><a href="#diyarlar">Diyarlar</a><a href="#dovus">Dövüş</a><a href="#kahramanlar">Kahramanlar</a><a href="#test">Teste katıl</a></nav>
   <div id="sahne">
     <img src="a/zemin.webp" alt="Gün batımında bozkır: ocak, çadırlar ve uzakta yanan bir oba" fetchpriority="high">
     <div class="s" style="--src:url(a/koz_muhafizi.png);--w:140;--h:136;--n:2;--z:1"></div>
@@ -143,7 +161,7 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
   <header>
     <h1><img class="px" src="a/logo.png" alt="Khanfire"><img class="px" src="a/logo2.png" alt="Son Ocak"></h1>
     <p>Herkes küle döndü. Lanet bir tek sana dokunmadı.</p>
-    <div><a class="dugme" href="#videolar">Videoları izle</a><a class="dugme koyu" href="https://www.instagram.com/khanfiregame/">Instagram'da takip et</a></div>
+    <div><a class="dugme" href="#test">Teste katıl</a><a class="dugme koyu" href="#videolar">Videoları izle</a><a class="dugme koyu" href="https://www.instagram.com/khanfiregame/">Instagram'da takip et</a></div>
     <p>Yakında App Store ve Google Play'de</p>
   </header>
 </section>
@@ -229,13 +247,30 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
   </div>
 </section>
 
+<section id="test" class="band">
+  <h2>Teste üç adımda katıl</h2>
+  <p>Google, yeni oyunları herkese açmadan önce en az 12 kişinin 14 gün denemesini istiyor. Bu yüzden oyun mağazada aramayla çıkmaz; üç kısa adım gerekiyor. Oyun ücretsiz, reklamsız.</p>
+  <ol>
+    <li class="kutu"><span>1</span><h3>Gruba katıl</h3><p>Google hesabınla test grubunu aç, “Gruba katıl”a bas.</p><a class="dugme" href="https://groups.google.com/g/khanfire-testciler" target="_blank" rel="noopener">Grubu aç</a></li>
+    <li class="kutu"><span>2</span><h3>Test kullanıcısı ol</h3><p>Açılan sayfada “Test kullanıcısı ol” düğmesine bas.</p><a class="dugme" href="https://play.google.com/apps/testing/com.khanfire.sonocak" target="_blank" rel="noopener">Test sayfası</a></li>
+    <li class="kutu"><span>3</span><h3>İndir ve oyna</h3><p>Birkaç dakika bekle, sonra oyunu Google Play'den indir.</p><a class="dugme" href="https://play.google.com/store/apps/details?id=com.khanfire.sonocak" target="_blank" rel="noopener">Google Play</a></li>
+  </ol>
+  <div class="kutu ipucu"><h3>En önemlisi</h3><p>Üç adımda da telefonundaki Google Play'de kullandığın hesabı seç. Oyunu en az 14 gün silme ve arada aç; oyunun herkese açılması buna bağlı.</p></div>
+  <div class="sorular">
+    <details open><summary>2. ve 3. bağlantı açılmıyor</summary><p>Test sürümü şu an Google'ın onayını bekliyor. Onay gelene kadar bu iki bağlantı “bulunamadı” diyebilir. Gruba şimdiden katıl; açıldığını Instagram'da duyuracağız.</p></details>
+    <details><summary>Onay geldi ama hâlâ bulunamadı diyor</summary><p>Tarayıcıda başka bir Google hesabı açık olabilir. Gruba katıldığın hesaba geç, birkaç dakika bekleyip sayfayı yenile.</p></details>
+    <details><summary>iPhone'um var, katılabilir miyim?</summary><p>Bu test Android telefonlar için. iPhone sürümünü ayrıca hazırlıyoruz.</p></details>
+    <details><summary>Bir hata buldum, nereye yazayım?</summary><p>Google Play'deki geri bildirim kutusuna ya da <a href="mailto:kissakutusu.app@gmail.com?subject=Khanfire%20test">kissakutusu.app@gmail.com</a> adresine yaz.</p></details>
+  </div>
+</section>
+
 <section id="son" class="resim">
   <img src="a/saray.webp" width="1280" height="720" alt="Kül Hanı alevler içindeki tahtında, karşısında kahraman" loading="lazy">
   <h2>Kül Hanı tahtta bekliyor</h2>
   <p>Khanfire: Son Ocak yakında App Store ve Google Play'de. Çıkış gününü ve yapım sürecini Instagram'da paylaşıyoruz.</p>
   <a class="dugme" href="https://www.instagram.com/khanfiregame/">Instagram'da takip et</a>
 </section>
-<footer class="band"><span>Khanfire: Son Ocak</span><a href="https://www.instagram.com/khanfiregame/">Instagram: khanfiregame</a><a href="#ac">Başa dön</a></footer>
+<footer class="band"><span>Khanfire: Son Ocak</span><a href="https://www.instagram.com/khanfiregame/">Instagram: khanfiregame</a><a href="destek.html">Destek</a><a href="gizlilik.html">Gizlilik</a><a href="#ac">Başa dön</a></footer>
 
 <script>
 {
