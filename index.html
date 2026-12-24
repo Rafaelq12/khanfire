@@ -109,6 +109,9 @@ figcaption{padding:12px 14px}
 #serit a{padding:6px 4px}
 #test{background:#1f3a35}
 #test>p{margin-top:16px}
+#chrome{display:grid;gap:14px;justify-items:start;padding:20px;margin-top:24px}
+#chrome[hidden]{display:none}
+#chrome .dugme{min-height:64px;font-size:26px;margin:8px 4px}
 #test ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 #test li{padding:24px 20px;display:grid;gap:14px;align-content:start;justify-items:start}
 #test li .dugme{margin-top:auto;align-self:end}
@@ -249,6 +252,7 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
 
 <section id="test" class="band">
   <h2>Teste üç adımda katıl</h2>
+  <div class="kutu" id="chrome" hidden><h3>Önce Chrome'a geç</h3><p>Şu an bir uygulamanın içindesin. Google burada hesabına girmene izin vermeyebilir. Chrome'da hesabın büyük ihtimalle zaten açık.</p><a class="dugme" href="https://rafaelq12.github.io/khanfire/?katil">Chrome'da aç</a></div>
   <p>Google, yeni oyunları herkese açmadan önce en az 12 kişinin 14 gün denemesini istiyor. Bu yüzden oyun mağazada aramayla çıkmaz; üç kısa adım gerekiyor. Oyun ücretsiz, reklamsız.</p>
   <ol>
     <li class="kutu"><span>1</span><h3>Gruba katıl</h3><p>Google hesabınla oturum aç, üstteki “Gruba katıl”a bas.</p><a class="dugme" href="https://groups.google.com/g/khanfire-testciler/about" target="_blank" rel="noopener">Grubu aç</a></li>
@@ -276,6 +280,18 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
 {
 const $=i=>document.getElementById(i);
 const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Instagram gibi uygulamaların içindeki tarayıcıda Google girişi engellenebilir: Android'de Chrome'a geçir.
+const ua=navigator.userAgent;
+if(/Android/.test(ua)&&/Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|; wv\)/.test(ua)){
+  $('chrome').hidden=false;
+  document.querySelectorAll('#chrome a,#test a[href^="https://groups.google.com"],#test a[href*="/apps/testing/"]').forEach(a=>{
+    const u=a.href;
+    a.removeAttribute('target');
+    a.href=u.replace('https:','intent:')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end';
+  });
+}
+if(new URLSearchParams(location.search).has('katil'))$('test').scrollIntoView({behavior:'instant'});
 
 // Diyar kaydırma
 const k=$('kaydir'),adim=y=>k.scrollBy({left:y*(k.firstElementChild.offsetWidth+40),behavior:sakin?'auto':'smooth'});
