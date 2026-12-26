@@ -72,6 +72,16 @@ nav a:hover{color:var(--altin)}
 .soz p+p{margin-top:12px}
 .soz b{font-weight:400;color:var(--altin)}
 
+/* Dene: oyun ancak düğmeye basılınca iner */
+.dugme[hidden],#dene [hidden]{display:none}
+#dene{background:#3d2130;display:grid;justify-items:center;text-align:center;gap:18px}
+#cerceve{position:relative;width:min(1080px,calc(100% - 16px),max(560px,calc((100svh - 270px)*1.777)));aspect-ratio:16/9;margin-top:18px;background:#0a0810}
+#cerceve>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6)}
+#cerceve iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#cerceve .dugme{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;min-height:72px;padding:12px 40px;font-size:30px}
+#tuslar{display:none}
+@media(hover:hover) and (pointer:fine){#tuslar{display:block}#yan{display:none}}
+
 /* Diyarlar */
 #diyarlar{background:var(--mor)}
 .bas{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:28px}
@@ -141,7 +151,7 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
 }
 @media(max-width:560px){
  h2{font-size:30px}
- #serit{padding:6px 12px;font-size:18px}#serit a{padding:2px 4px}nav a:last-child{display:none}
+ #serit{padding:6px 12px;font-size:18px}#serit a{padding:2px 4px}nav a:nth-last-child(-n+2){display:none}
  nav{left:0;justify-content:center}nav a{padding:10px 8px}
  #ac header{top:66px}#ac header p{margin:8px 0 10px;line-height:1.4}#ac header p:last-child{margin:6px 0 0}
  .soz{grid-template-columns:1fr;margin-top:-60px;gap:12px}.soz img{width:72px}
@@ -155,7 +165,7 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
 <div id="serit"><span>Android testi açıldı!</span><a href="#test">Nasıl katılırım?</a></div>
 
 <section id="ac">
-  <nav aria-label="Bölümler"><a href="#diyarlar">Diyarlar</a><a href="#dovus">Dövüş</a><a href="#kahramanlar">Kahramanlar</a><a href="#test">Teste katıl</a></nav>
+  <nav aria-label="Bölümler"><a href="#dene">Dene</a><a href="#diyarlar">Diyarlar</a><a href="#dovus">Dövüş</a><a href="#kahramanlar">Kahramanlar</a><a href="#test">Teste katıl</a></nav>
   <div id="sahne">
     <img src="a/zemin.webp" alt="Gün batımında bozkır: ocak, çadırlar ve uzakta yanan bir oba" fetchpriority="high">
     <div class="s" style="--src:url(a/koz_muhafizi.png);--w:140;--h:136;--n:2;--z:1"></div>
@@ -179,6 +189,15 @@ footer.band{background:#0a0608;display:flex;flex-wrap:wrap;gap:8px 28px;justify-
       <p>Beş diyarın ötesinde, sarayında oturuyor. Gidip soracağım: <b>neden ben?</b></p>
     </div>
   </div>
+</section>
+
+<section id="dene" class="band">
+  <h2>Denemek ister misin?</h2>
+  <p>İlk diyar Küllü Bozkır burada, tarayıcında. Kurulum yok, üyelik yok.</p>
+  <div class="kutu" id="cerceve"><img src="a/bozkir.webp" width="1280" height="720" alt="Küllü Bozkır'da dövüş" loading="lazy"><button class="dugme" id="oyna">Oyna</button></div>
+  <div id="dene-alt" hidden><button class="dugme koyu" id="tam">Tam ekran</button><button class="dugme koyu" id="kapat">Oyunu kapat</button></div>
+  <p id="tuslar">Yürü: W A S D. Atıl: boşluk. Patlat: Q. Öfke: E.</p>
+  <p>İlk açılışta yaklaşık 41 MB iner, Wi-Fi'ye bağlıyken dene.<span id="yan"> Telefonunu yan çevir.</span></p>
 </section>
 
 <section id="diyarlar" class="band">
@@ -292,6 +311,25 @@ if(/Android/.test(ua)&&/Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|; wv\)/.
   });
 }
 if(new URLSearchParams(location.search).has('katil'))$('test').scrollIntoView({behavior:'instant'});
+
+// Tarayıcıda deneme: telefonda tam ekran açılır; tam ekran izni olmayan telefonda (iPhone) kendi sayfasında
+const dokun=matchMedia('(pointer:coarse)').matches;
+let oyun=null;
+const tamEkran=async()=>{
+  try{await oyun.requestFullscreen();await screen.orientation.lock('landscape')}catch{}
+  oyun?.focus();
+};
+$('oyna').onclick=()=>{
+  if(dokun&&!document.fullscreenEnabled){location.href='deneme/index.html';return}
+  document.querySelectorAll('video').forEach(a=>a.pause());
+  oyun=document.createElement('iframe');
+  oyun.src='deneme/index.html';oyun.title='Khanfire: Son Ocak denemesi';oyun.allow='autoplay; fullscreen; gamepad';
+  $('cerceve').append(oyun);
+  $('oyna').hidden=true;$('dene-alt').hidden=false;$('tam').hidden=!document.fullscreenEnabled;
+  if(dokun)tamEkran();else oyun.focus();
+};
+$('tam').onclick=tamEkran;
+$('kapat').onclick=()=>{oyun.remove();oyun=null;$('oyna').hidden=false;$('dene-alt').hidden=true;$('oyna').focus()};
 
 // Diyar kaydırma
 const k=$('kaydir'),adim=y=>k.scrollBy({left:y*(k.firstElementChild.offsetWidth+40),behavior:sakin?'auto':'smooth'});
