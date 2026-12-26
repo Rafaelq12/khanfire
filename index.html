@@ -312,23 +312,19 @@ if(/Android/.test(ua)&&/Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|; wv\)/.
 }
 if(new URLSearchParams(location.search).has('katil'))$('test').scrollIntoView({behavior:'instant'});
 
-// Tarayıcıda deneme: telefonda tam ekran açılır; tam ekran izni olmayan telefonda (iPhone) kendi sayfasında
-const dokun=matchMedia('(pointer:coarse)').matches;
+// Tarayıcıda deneme: telefonda kendi sayfasında (yan ve tam ekran), bilgisayarda çerçevenin içinde
+const SURUM='6e63be39',dokun=(matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=600);
 let oyun=null;
-const tamEkran=async()=>{
-  try{await oyun.requestFullscreen();await screen.orientation.lock('landscape')}catch{}
-  oyun?.focus();
-};
 $('oyna').onclick=()=>{
-  if(dokun&&!document.fullscreenEnabled){location.href='deneme/index.html';return}
+  if(dokun){location.href='deneme/index.html?v='+SURUM;return}
   document.querySelectorAll('video').forEach(a=>a.pause());
   oyun=document.createElement('iframe');
-  oyun.src='deneme/index.html';oyun.title='Khanfire: Son Ocak denemesi';oyun.allow='autoplay; fullscreen; gamepad';
+  oyun.src='deneme/index.html?v='+SURUM;oyun.title='Khanfire: Son Ocak denemesi';oyun.allow='autoplay; fullscreen; gamepad';
   $('cerceve').append(oyun);
   $('oyna').hidden=true;$('dene-alt').hidden=false;$('tam').hidden=!document.fullscreenEnabled;
-  if(dokun)tamEkran();else oyun.focus();
+  oyun.focus();
 };
-$('tam').onclick=tamEkran;
+$('tam').onclick=async()=>{try{await oyun.requestFullscreen()}catch{}oyun?.focus()};
 $('kapat').onclick=()=>{oyun.remove();oyun=null;$('oyna').hidden=false;$('dene-alt').hidden=true;$('oyna').focus()};
 
 // Diyar kaydırma
