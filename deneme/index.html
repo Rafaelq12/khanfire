@@ -136,7 +136,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33219060,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33222432,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -240,6 +240,56 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<style>
+@font-face{font-family:Ocak;src:url(../a/son_ocak.ttf);font-display:swap}
+#gorus{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:auto;padding:14px;background:rgba(10,8,16,.86);touch-action:auto;color:#f8e7c6;font:18px/1.4 Ocak,monospace}
+#gorus[hidden],#gorus [hidden]{display:none!important}
+#gorus form,#gorus #tamam{box-sizing:border-box;width:min(620px,100%);display:grid;gap:10px;padding:16px 20px;background:#241a28;border:4px solid #a8692e}
+#gorus b{font-weight:400;font-size:26px;line-height:1.2;color:#ffd277}
+#gorus label{display:grid;gap:4px}
+#gorus textarea,#gorus input{box-sizing:border-box;width:100%;padding:8px 10px;font:18px/1.35 Ocak,monospace;color:#f8e7c6;background:#120b10;border:2px solid #7c4a22;border-radius:0;resize:none;user-select:text;-webkit-user-select:text}
+#gorus textarea{height:78px}
+#gorus :focus-visible{outline:3px solid #ffd277;outline-offset:1px}
+#gorus div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+#gorus #tamam{justify-content:center;justify-items:center;text-align:center;width:min(420px,100%)}
+#gorus button{min-height:46px;padding:6px 20px;font:18px Ocak,monospace;border:0;cursor:pointer;color:#f8e7c6;background:#4a2f4f}
+#gorus button.ana{color:#2a0f08;background:#f08426}
+#gorus button:disabled{opacity:.6}
+#gorus small{font-size:16px;color:#d9b98a}
+</style>
+<div id="gorus" role="dialog" aria-modal="true" aria-labelledby="gorus-bas" hidden>
+	<form>
+		<b id="gorus-bas">Oyunu nasıl buldun?</b>
+		<label>Görüşün<textarea name="mesaj" maxlength="1500" required placeholder="Neyi sevdin, ne eksikti, nerede takıldın?"></textarea></label>
+		<label>İsmin (istersen)<input name="ad" maxlength="60" autocomplete="off" placeholder="Boş bırakırsan isimsiz gider"></label>
+		<small id="gorus-durum" role="status">Yalnız yazdıkların gönderilir.</small>
+		<div><button type="button" data-kapat>Vazgeç</button><button class="ana">Gönder</button></div>
+	</form>
+	<div id="tamam" hidden><b>Teşekkürler!</b><span>Görüşün bize ulaştı.</span><button type="button" class="ana" data-kapat>Tamam</button></div>
+</div>
+<script>
+(() => {
+	// Google Formu: cevap adresi ve iki sorunun alan adı.
+	const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc1aHHyiasOLgX-SnIvOFIufnERO8ZC1K6TCBF5fHgPUnhEcg/formResponse', MESAJ = 'entry.1255048565', AD = 'entry.729549797';
+	const kutu = document.getElementById('gorus'), form = kutu.querySelector('form'), son = document.getElementById('tamam');
+	const durum = document.getElementById('gorus-durum'), gonder = form.querySelector('.ana');
+	const kapat = () => { kutu.hidden = true; document.getElementById('canvas').focus(); };
+	window.gorusAc = () => { form.hidden = false; son.hidden = true; kutu.hidden = false; form.mesaj.focus(); };
+	kutu.querySelectorAll('[data-kapat]').forEach((b) => { b.onclick = kapat; });
+	// Yazarken tuşlar oyuna gitmesin.
+	for (const tur of ['keydown', 'keyup', 'keypress']) kutu.addEventListener(tur, (e) => { e.stopPropagation(); if (tur === 'keydown' && e.key === 'Escape') kapat(); });
+	form.onsubmit = async (e) => {
+		e.preventDefault();
+		if (!form.mesaj.value.trim()) { durum.textContent = 'Önce bir şey yaz.'; form.mesaj.focus(); return; }
+		gonder.disabled = true; durum.textContent = 'Gönderiliyor...';
+		try {
+			await fetch(FORM, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [MESAJ]: form.mesaj.value.trim(), [AD]: form.ad.value.trim() }) });
+			form.reset(); durum.textContent = 'Yalnız yazdıkların gönderilir.'; form.hidden = true; son.hidden = false; son.querySelector('button').focus();
+		} catch { durum.textContent = 'Gönderilemedi. İnternetini denetleyip yeniden dene, yazdıkların duruyor.'; }
+		gonder.disabled = false;
+	};
+})();
+</script>
+</body>
 </html>
 
